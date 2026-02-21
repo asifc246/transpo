@@ -1,0 +1,204 @@
+[
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rental_section",
+    "dt": "Vehicle",
+    "fieldname": "cf_rental_section",
+    "fieldtype": "Section Break",
+    "label": "Rental Information",
+    "insert_after": "last_odometer"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_is_rented",
+    "dt": "Vehicle",
+    "fieldname": "cf_is_rented",
+    "fieldtype": "Check",
+    "label": "Is Rented Vehicle",
+    "insert_after": "cf_rental_section"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_provider_type",
+    "dt": "Vehicle",
+    "fieldname": "cf_provider_type",
+    "fieldtype": "Select",
+    "label": "Provider Type",
+    "options": "\nIndividual\nCompany",
+    "insert_after": "cf_is_rented",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rental_provider",
+    "dt": "Vehicle",
+    "fieldname": "cf_rental_provider",
+    "fieldtype": "Link",
+    "label": "Rental Provider (Supplier)",
+    "options": "Supplier",
+    "insert_after": "cf_provider_type",
+    "depends_on": "eval:doc.cf_is_rented",
+    "description": "Must be a Supplier in ERPNext. Used as default on Purchase Invoices."
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_provider_name",
+    "dt": "Vehicle",
+    "fieldname": "cf_provider_name",
+    "fieldtype": "Data",
+    "label": "Provider Name",
+    "fetch_from": "cf_rental_provider.supplier_name",
+    "read_only": 1,
+    "insert_after": "cf_rental_provider",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rental_col1",
+    "dt": "Vehicle",
+    "fieldname": "cf_rental_col1",
+    "fieldtype": "Column Break",
+    "insert_after": "cf_provider_name"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rate_type",
+    "dt": "Vehicle",
+    "fieldname": "cf_rate_type",
+    "fieldtype": "Select",
+    "label": "Rate Type",
+    "options": "\nTrip Wise\nDaily\nMonthly\nYearly",
+    "insert_after": "cf_rental_col1",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rental_rate",
+    "dt": "Vehicle",
+    "fieldname": "cf_rental_rate",
+    "fieldtype": "Currency",
+    "label": "Rental Rate",
+    "insert_after": "cf_rate_type",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_rental_col2",
+    "dt": "Vehicle",
+    "fieldname": "cf_rental_col2",
+    "fieldtype": "Column Break",
+    "insert_after": "cf_rental_rate"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_driver_included",
+    "dt": "Vehicle",
+    "fieldname": "cf_driver_included",
+    "fieldtype": "Check",
+    "label": "Driver Included",
+    "insert_after": "cf_rental_col2",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_fuel_included",
+    "dt": "Vehicle",
+    "fieldname": "cf_fuel_included",
+    "fieldtype": "Check",
+    "label": "Fuel Included",
+    "insert_after": "cf_driver_included",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_maintenance_included",
+    "dt": "Vehicle",
+    "fieldname": "cf_maintenance_included",
+    "fieldtype": "Check",
+    "label": "Maintenance Included",
+    "insert_after": "cf_fuel_included",
+    "depends_on": "eval:doc.cf_is_rented"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Vehicle-cf_linked_driver",
+    "dt": "Vehicle",
+    "fieldname": "cf_linked_driver",
+    "fieldtype": "Link",
+    "label": "Linked Driver",
+    "options": "Driver",
+    "read_only": 1,
+    "insert_after": "cf_maintenance_included",
+    "depends_on": "eval:doc.cf_driver_included",
+    "description": "Auto-created when Driver Included is checked and saved."
+  },
+
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_driver_section",
+    "dt": "Driver",
+    "fieldname": "cf_driver_section",
+    "fieldtype": "Section Break",
+    "label": "Additional Information",
+    "insert_after": "name"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_iqama_number",
+    "dt": "Driver",
+    "fieldname": "cf_iqama_number",
+    "fieldtype": "Data",
+    "label": "Iqama Number",
+    "insert_after": "cf_driver_section"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_license_number",
+    "dt": "Driver",
+    "fieldname": "cf_license_number",
+    "fieldtype": "Data",
+    "label": "License Number",
+    "insert_after": "cf_iqama_number"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_driver_col1",
+    "dt": "Driver",
+    "fieldname": "cf_driver_col1",
+    "fieldtype": "Column Break",
+    "insert_after": "cf_license_number"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_driver_type",
+    "dt": "Driver",
+    "fieldname": "cf_driver_type",
+    "fieldtype": "Select",
+    "label": "Driver Type",
+    "options": "Own (Employee)\nRented",
+    "insert_after": "cf_driver_col1"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_rental_provider",
+    "dt": "Driver",
+    "fieldname": "cf_rental_provider",
+    "fieldtype": "Link",
+    "label": "Rental Provider (Supplier)",
+    "options": "Supplier",
+    "insert_after": "cf_driver_type",
+    "depends_on": "eval:doc.cf_driver_type == 'Rented'"
+  },
+  {
+    "doctype": "Custom Field",
+    "name": "Driver-cf_linked_vehicle",
+    "dt": "Driver",
+    "fieldname": "cf_linked_vehicle",
+    "fieldtype": "Link",
+    "label": "Linked Vehicle",
+    "options": "Vehicle",
+    "read_only": 1,
+    "insert_after": "cf_rental_provider",
+    "description": "Automatically set when created from a Vehicle."
+  }
+]

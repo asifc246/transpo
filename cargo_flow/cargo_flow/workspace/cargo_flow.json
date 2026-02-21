@@ -1,0 +1,79 @@
+{
+ "charts": [
+  {
+   "chart_name": "Bookings by Status",
+   "col": 12
+  },
+  {
+   "chart_name": "Monthly Revenue",
+   "col": 12
+  }
+ ],
+ "content": "[{\"id\":\"section-doctypes\",\"type\":\"header\",\"data\":{\"text\":\"Documents\",\"col\":12}},{\"id\":\"shortcuts-row\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Booking\",\"col\":3}},{\"id\":\"shortcuts-row-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Allocation\",\"col\":3}},{\"id\":\"shortcuts-row-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Waybill\",\"col\":3}},{\"id\":\"shortcuts-row-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sales Invoice\",\"col\":3}},{\"id\":\"section-reports\",\"type\":\"header\",\"data\":{\"text\":\"Reports\",\"col\":12}},{\"id\":\"report-1\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Booking Summary\",\"col\":3}},{\"id\":\"report-2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle Utilization\",\"col\":3}},{\"id\":\"report-3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Waybill Status Report\",\"col\":3}},{\"id\":\"report-4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Revenue Invoice Report\",\"col\":3}}]",
+ "creation": "2024-01-01 00:00:00.000000",
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "is_hidden": 0,
+ "label": "Cargo Flow",
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Cargo Flow",
+ "name": "Cargo Flow",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "roles": [],
+ "sequence_id": 1,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Booking",
+   "link_to": "Booking",
+   "stats_filter": "{\"status\": \"Confirmed\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Vehicle Allocation",
+   "link_to": "Vehicle Allocation",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Waybill",
+   "link_to": "Waybill",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "Sales Invoice",
+   "link_to": "Sales Invoice",
+   "type": "DocType"
+  },
+  {
+   "label": "Booking Summary",
+   "link_to": "Booking Summary",
+   "type": "Report"
+  },
+  {
+   "label": "Vehicle Utilization",
+   "link_to": "Vehicle Utilization",
+   "type": "Report"
+  },
+  {
+   "label": "Waybill Status Report",
+   "link_to": "Waybill Status Report",
+   "type": "Report"
+  },
+  {
+   "label": "Revenue Invoice Report",
+   "link_to": "Revenue Invoice Report",
+   "type": "Report"
+  }
+ ],
+ "title": "Cargo Flow"
+}
